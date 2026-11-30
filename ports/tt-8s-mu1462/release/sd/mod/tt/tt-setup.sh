@@ -155,8 +155,19 @@ fi
 
 # ---- restore -----------------------------------------------------------------------------
 if test "$action" = restore; then
-    last=$(ls -d "$BACKUPS"/2* 2>/dev/null | tail -1)
-    test -n "$last" && test -f "$last/manifest" || { say "No backup found in $BACKUPS - nothing to restore."; exit 1; }
+    # The backup of the install that is on the car now: the one whose patched dio_manager is
+    # the current one. Not by name: the head unit's clock starts at 1970 after every boot, so
+    # the date in a backup's name says nothing (v1.0.0/1.0.1 looked only for "2*" names and
+    # found none). The flash copy first, else the copy on the SD card.
+    last=
+    for d in "$BACKUPS"/* "$D"/backups/*; do
+        case "$d" in *.restored|*'*') continue;; esac
+        test -f "$d/manifest" || continue
+        while IFS='|' read -r name dest mode old new; do
+            test "$name" = dio_manager && is "$new" "$dest" && { test -z "$last" && last=$d; }
+        done < "$d/manifest"
+    done
+    test -n "$last" || { say "No backup found for the install on this car (looked in $BACKUPS and mod/tt/backups) - nothing to restore."; ls -l "$BACKUPS" 2>/dev/null; exit 1; }
     backup=$last
     say "Restoring from $last"
     while IFS='|' read -r name dest mode old new; do
@@ -182,6 +193,8 @@ if test "$action" = restore; then
     done < /tmp/tt-ps.$$
     rmdir "$SBIN/rgd_real" "$RGD" "$K" 2>/dev/null || :
     mv "$last" "$last.restored"
+    sd=$D/backups/${last##*/}
+    test "$sd" != "$last" && test -d "$sd" && { mv "$sd" "$sd.restored" 2>/dev/null || :; }
     say 'Restored and verified. Restart the MMI (hold the MMI knob) while parked.'
     exit 0
 fi
@@ -246,7 +259,11 @@ test "$fail" = 0 || { say 'Stopped: nothing was changed.'; exit 1; }
 if test "$action" = check; then say 'All checks passed. Nothing was changed.'; exit 0; fi
 
 # ---- install: stage everything next to its target, then swap -------------------------------
+# the clock restarts at 1970 on every boot: a date alone can repeat, so add a counter
 backup=$BACKUPS/$(date +%Y%m%d-%H%M%S)
+i=1
+while test -e "$backup-$i" || test -e "$backup-$i.restored"; do i=$((i + 1)); done
+backup=$backup-$i
 mount -uw /mnt/app && rw_app=1 || { say 'Cannot make /mnt/app writable.'; exit 1; }
 mount -uw /mnt/system && rw_sys=1 || { say 'Cannot make /mnt/system writable.'; exit 1; }
 mkdir -p "$backup" || exit 1
