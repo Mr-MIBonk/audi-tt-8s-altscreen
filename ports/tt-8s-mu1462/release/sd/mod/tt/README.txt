@@ -22,7 +22,11 @@ by itself.
               Builds mod/tt/build/ from those files and checks it matches the tested build.
  4. (automatic) The builder also fetches chefranov's route-guidance hook for the turn panel
               from his official v1.1.10 release (--no-rgd: map only).
- 5. install   Unplug the phone first. Backs up and installs. Then restart the MMI (hold the knob).
+ 5. install   Unplug the phone first. Backs up every file it changes, on the car and on this card,
+              checks both copies, and only then installs. Before you restart, look for
+              'OK    backup: ...' and 'Installed and verified'. Then restart the MMI (hold the knob).
+              Keep mod/tt/backups/ and mod/tt/export/ on the card: with them everything can be
+              put back by hand, even if restore fails.
  6. restore   Puts every changed file back, then restart the MMI.
     logs      Saves logs to mod/tt/logs/ for a bug report.
     recoff    Route recorder off for good (recon: on again).

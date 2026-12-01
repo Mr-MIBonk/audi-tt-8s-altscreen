@@ -121,11 +121,11 @@ the head unit; a computer with Python 3.8+, Java 11+ and internet; the car parke
 5. **install**, with the iPhone unplugged. It backs up every file it changes, installs, and checks
    each file. Then restart the MMI (hold the knob).
 
-   **Before you restart, check the backup.** The output must end with `Installed and verified.
-   Backup: ...`, with no `could not copy the backup to the SD card` note, and `mod/tt/backups/` on
-   the card must have a new folder. Keep that folder and `mod/tt/export/` (the builder says you may
-   delete it: keep it anyway). With those two, everything can be put back by hand even if
-   **restore** fails. Only **install** makes a backup; no other step does.
+   Install backs up every file it changes, on the car and on the SD card, checks both copies, and
+   stops with nothing changed if either is incomplete (for example a full or write-protected card).
+   **Before you restart, look for** `OK    backup: ...` and `Installed and verified.` Keep
+   `mod/tt/backups/` and `mod/tt/export/` on the card: with them everything can be put back by
+   hand even if **restore** fails. Only **install** makes a backup; no other step does.
 
 Every step's output appears on screen (Toolbox) and in `mod/tt/last-run.txt`. **restore** puts
 every changed file back. The installer refuses to change anything on other firmware, or on a car

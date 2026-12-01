@@ -246,7 +246,7 @@ def main():
         shutil.rmtree(work, ignore_errors=True)
 
     print("\nDone: mod/tt/build/tt-zoom.jar and mod/tt/build/dio_manager match the tested build.")
-    print("You may delete mod/tt/export/ now (60 MB).")
+    print("Keep mod/tt/export/ on the card: it holds your stock dio_manager, a way back if ever needed.")
     print("Next: eject the card, then run 'install':")
     print("MIB2 Toolbox: Customization -> TTCarPlay -> 3. install;  M.I.B.: write install into")
     print("mod/tt/action.txt and Run Custom Script.")
