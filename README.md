@@ -99,10 +99,12 @@ you have them, the logs saved before the MMI restart.
 
 ## Installing
 
-Download the latest `tt-cockpit-carplay-vX.Y.Z.zip` from [Releases](https://github.com/Tristar10/audi-tt-8s-altscreen/releases).
+Download the latest zip for your head unit from [Releases](https://github.com/Tristar10/audi-tt-8s-altscreen/releases):
+`tt-cockpit-carplay-vX.Y.Z.zip` (US) or `tt-cockpit-carplay-vX.Y.Z-eu.zip` (EU/RoW).
 It installs from an SD card, through the **MIB2 Toolbox** (green engineering menu) or **M.I.B.**
 
-**You need:** a TT 8S on **MHI2_US_AU43x_P5180 (MU1462)**; the MIB2 Toolbox or M.I.B. on
+**You need:** a TT 8S on **MHI2_US_AU43x_P5180 (MU1462)**, or **MHI2_ER_AU43x_P5098 (MU1339)** with
+the EU zip (from v1.0.1; checked offline, not yet tested on an EU car); the MIB2 Toolbox or M.I.B. on
 the head unit; a computer with Python 3.8+, Java 11+ and internet; the car parked with stable power.
 
 1. Copy the zip's `mod/` and `Custom/` folders to the root of your SD card (slot 1).
@@ -118,6 +120,12 @@ the head unit; a computer with Python 3.8+, Java 11+ and internet; the car parke
    chefranov's route-guidance hook from his official release and checks it (`--no-rgd`: map only).
 5. **install**, with the iPhone unplugged. It backs up every file it changes, installs, and checks
    each file. Then restart the MMI (hold the knob).
+
+   **Before you restart, check the backup.** The output must end with `Installed and verified.
+   Backup: ...`, with no `could not copy the backup to the SD card` note, and `mod/tt/backups/` on
+   the card must have a new folder. Keep that folder and `mod/tt/export/` (the builder says you may
+   delete it: keep it anyway). With those two, everything can be put back by hand even if
+   **restore** fails. Only **install** makes a backup; no other step does.
 
 Every step's output appears on screen (Toolbox) and in `mod/tt/last-run.txt`. **restore** puts
 every changed file back. The installer refuses to change anything on other firmware, or on a car
