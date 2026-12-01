@@ -18,7 +18,8 @@ Everything marked "works" was checked on one car (US TT, MU1462), November 2026.
 | Stock guidance display fed with iPhone turns | Not possible | [Stock guidance dead ends](Stock-guidance-dead-ends.md) |
 | CarPlay tab and map switching without drops | Fixed for normal switching (renderer build 5/6, supervisor v9); light-speed flipping out of scope | [Display-window handover](Display-window-handover.md) |
 | Bottom strip with Google/Apple turn text ("Left to Alpha St") | Works | [CarPlay map](CarPlay-map.md#the-bottom-strip) |
-| EU/RoW head unit (MHI2_ER_AU43x_P5098, MU1339) | Release v1.0.1-eu; checked offline, not car-tested yet | [EU firmware](TT-differences.md#eu-firmware-mu1339) |
+| EU/RoW head unit (MHI2_ER_AU43x_P5098, MU1339) | Release v1.0.1-eu works on one EU car, installed with the MIB2 Toolbox | [EU firmware](TT-differences.md#eu-firmware-mu1339) |
+| Installing with M.I.B. | Do not use: on one EU car the MMI menus stopped working; recovered without the menus | [Recovery](Recovery.md) |
 
 ## Pages
 
@@ -40,12 +41,13 @@ Everything marked "works" was checked on one car (US TT, MU1462), November 2026.
 
 **Working on it**
 - [Build and test](Build-and-test.md): build, `tt.sh` toolkit, parked tests, logs
+- [Recovery](Recovery.md): undoing an install when restore or the menus do not work
 - [Credits and exclusions](Credits.md): third-party code, what is never committed
 - [Working with Claude](Working-with-Claude.md): how this was built with Claude Code, prompts and tips
 
 ## Next
 
 - Stability run with renderer build 6: about 100 normal CarPlay-tab switches over two sessions.
-- v1.0.0: SD-card (M.I.B.) installer with the tested renderer, supervisor and jar; how-to on GitHub;
+- v1.0.0: SD-card installer with the tested renderer, supervisor and jar; how-to on GitHub;
   clean-install test.
 - Chinese phone language: exit numbers from Chinese instructions (need a sample).

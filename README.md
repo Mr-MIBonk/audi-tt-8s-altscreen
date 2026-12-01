@@ -8,9 +8,10 @@ Based on [aberbic's Audi-MHI2-Virtual-Cockpit-Altscreen](https://github.com/aber
 (GPL-3.0, MU1438). Its full history is kept here, and its code still does much
 of the work.
 
-> **Works on one car (US TT, MU1462).** It modifies system files on the head unit
-> and can stop CarPlay working. Do not install it on any other firmware. You need
-> root SSH or M.I.B. access, a parked car and stable power.
+> **Tested on two cars: a US TT (MU1462) and an EU TT (MU1339), both installed with the MIB2
+> Toolbox.** It modifies system files on the head unit and can stop CarPlay working. Do not install
+> it on any other firmware, and **do not install it with M.I.B.** (see [Installing](#installing)).
+> You need the MIB2 Toolbox, a parked car and stable power.
 
 ## Made for the TT
 
@@ -82,7 +83,7 @@ Audi's own guidance picture (a plain straight arrow, with our distance and arriv
 of our panel. It stayed until the MMI was restarted (hold the MMI knob). It has not been
 reproduced parked, not even by replaying the recorded messages from that drive, so the cause is
 still open. If you see it, please don't restart the MMI straight away: park, save the logs
-(M.I.B. action `logs`, or `sh tt.sh bug what you saw` over SSH), then restart.
+(the **logs** button, or `sh tt.sh bug what you saw` over SSH), then restart.
 
 ## Bug reports
 
@@ -101,17 +102,21 @@ you have them, the logs saved before the MMI restart.
 
 Download the latest zip for your head unit from [Releases](https://github.com/Tristar10/audi-tt-8s-altscreen/releases):
 `tt-cockpit-carplay-vX.Y.Z.zip` (US) or `tt-cockpit-carplay-vX.Y.Z-eu.zip` (EU/RoW).
-It installs from an SD card, through the **MIB2 Toolbox** (green engineering menu) or **M.I.B.**
+It installs from an SD card through the **MIB2 Toolbox** (green engineering menu).
+
+> **Do not install with M.I.B.** On the first EU car installed through M.I.B. ("Run Custom
+> Script"), the MMI menus stopped opening after the restart and the green menu could not be opened,
+> so **restore** could not be started from it. The car was recovered with the procedure on the
+> [Recovery](ports/tt-8s-mu1462/wiki/Recovery.md) page. The same EU zip installed through the MIB2
+> Toolbox works on another EU car. The cause is still being investigated; until it is fixed, use
+> the Toolbox. (The README inside the v1.0.1 zips still mentions M.I.B.: ignore that part.)
 
 **You need:** a TT 8S on **MHI2_US_AU43x_P5180 (MU1462)**, or **MHI2_ER_AU43x_P5098 (MU1339)** with
-the EU zip (from v1.0.1; checked offline, not yet tested on an EU car); the MIB2 Toolbox or M.I.B. on
-the head unit; a computer with Python 3.8+, Java 11+ and internet; the car parked with stable power.
+the EU zip (from v1.0.1; tested on one EU car); the MIB2 Toolbox on the head unit; a computer with Python 3.8+, Java 11+ and internet; the car parked with stable power.
 
 1. Copy the zip's `mod/` and `Custom/` folders to the root of your SD card (slot 1).
-   - MIB2 Toolbox only, once: MQBCoding → Customization → **GreenMenu** → "Install GreenMenu
-     screens…", then restart the green menu. The steps are now buttons under Customization →
-     **TTCarPlay**.
-   - M.I.B.: write the step name into `mod/tt/action.txt`, then Advanced Settings → Run Custom Script.
+   - Once: MQBCoding → Customization → **GreenMenu** → "Install GreenMenu screens…", then restart
+     the green menu. The steps are now buttons under Customization → **TTCarPlay**.
 2. **check:** read-only. Is this car supported, is the card complete?
 3. **export:** copies two files from your head unit to the card (read-only for the car).
 4. On your computer: `python3 mod/tt/pc/build.py` (on a Mac, copy the folder to the Mac's disk
@@ -130,6 +135,9 @@ the head unit; a computer with Python 3.8+, Java 11+ and internet; the car parke
 Every step's output appears on screen (Toolbox) and in `mod/tt/last-run.txt`. **restore** puts
 every changed file back. The installer refuses to change anything on other firmware, or on a car
 that already has another CarPlay mod.
+
+**If the MMI menus stop working after install** and the green menu cannot be opened, see
+[Recovery](ports/tt-8s-mu1462/wiki/Recovery.md): it can be undone without the menus.
 
 No firmware, patched stock files or converted HMI jars are in this repository or the release zip;
 they are built from your own car. Developer tools (the `kit/tt.sh` toolkit, the older

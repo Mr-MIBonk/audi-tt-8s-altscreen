@@ -47,6 +47,17 @@ images hold the same files.
 | HMI (`lsd.jxe`) | 97.8% of classes identical, including all 11 stock classes `tt-zoom.jar` patches: the jar is byte-identical (v62 and v64) |
 | `mm-ipod`, iAP2 driver, `libnvss_video.so`, `lsd.sh`, `libKD.so` | Identical |
 | Firewall | Same rules (TCP 6031 blocked on `carplay0`) |
+
+**Car tests (December 2026).** v1.0.1-eu installed through the MIB2 Toolbox works on an EU car.
+On another EU car it was installed through M.I.B. ("Run Custom Script"): the install finished and
+verified every file, but after the MMI restart the menus scrolled and nothing opened except the
+CAR menu, and the green menu could not be opened. It was undone with the procedure on
+[Recovery](Recovery.md). The difference between the two routes: the Toolbox runs the installer on
+the main processor (MMX); M.I.B. starts it on the second processor (RCC) and our `custom.sh` hands
+it over with `on -f mmx`, so the installer runs with the RCC's environment. `date` could not run in
+it (the backup folder was named `-1`), which shows the environment was not the MMX's. Whether that
+environment also left the folders the install creates unreadable for the services that use them is
+not confirmed.
 | `displaymanager`, `dmdt` | Same framework (I202); the differences are rear-camera handling |
 
 The renderer only needs `libc` and `libsocket`. The EU release (`--firmware eu` in
