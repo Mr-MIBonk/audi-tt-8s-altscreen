@@ -33,3 +33,22 @@ code takes MMI-Kombi branches:
 
 All 47 symbols the hook resolves exist in the MU1462 `libairplay.so`, and all 5
 hooked function prologues match what it expects.
+
+## EU firmware (MU1339)
+
+MHI2_ER_AU43x_P5098 / MU1339 (EU and RoW, built March 2018; the US MU1462 is from February
+2020) was compared file by file with MU1462, offline, December 2026. Hardware 50 and 70
+images hold the same files.
+
+| Part | EU result |
+|---|---|
+| `libairplay.so` | Same code, moved by 8 bytes. All 47 hook symbols present, all 5 hooked prologues match |
+| `dio_manager` | Different build, same layout: the hook-first patch works with other offsets (dynamic table 682312, string table 22644, RPATH string 13813) |
+| HMI (`lsd.jxe`) | 97.8% of classes identical, including all 11 stock classes `tt-zoom.jar` patches: the jar is byte-identical (v62 and v64) |
+| `mm-ipod`, iAP2 driver, `libnvss_video.so`, `lsd.sh`, `libKD.so` | Identical |
+| Firewall | Same rules (TCP 6031 blocked on `carplay0`) |
+| `displaymanager`, `dmdt` | Same framework (I202); the differences are rear-camera handling |
+
+The renderer only needs `libc` and `libsocket`. The EU release (`--firmware eu` in
+`make-release.py`) differs from the US one only in the stock checksums and the
+`dio_manager` offsets. Other EU firmware versions need the same check first.

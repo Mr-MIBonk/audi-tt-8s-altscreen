@@ -124,8 +124,8 @@ def mkjar(src, out):
 
 
 def patch_dio(src, dst):
-    """Hook-first dio_manager (same as the project's scripts/patch_dio_mu1462.py)."""
-    DYN, NEEDED_COUNT, STRTAB, RPATH_VAL = 682504, 18, 22664, 13842
+    """Hook-first dio_manager (same method as the project's scripts/patch_dio_mu1462.py)."""
+    DYN, NEEDED_COUNT, STRTAB, RPATH_VAL = @@DIO_LAYOUT@@
     DT_NEEDED, DT_RPATH = 1, 15
     HOOK = b"libaltscreen111.so\0"
     data = bytearray(open(src, "rb").read())
@@ -151,9 +151,9 @@ def main():
         stop("mod/tt/export/ has no lsd.jxe and dio_manager. Run the 'export' step in the car first.")
     print("1/5 checking the exported files")
     if sha(jxe) != STOCK_JXE:
-        stop("lsd.jxe is not MU1462 P5180 - this release does not support your head unit.")
+        stop("lsd.jxe is not @@FW_SHORT@@ - this release does not support your head unit.")
     if sha(dio) != STOCK_DIO:
-        stop("dio_manager is not the stock MU1462 file.")
+        stop("dio_manager is not the stock @@FW_SHORT@@ file.")
     jv = java_ok()
     if not jv:
         stop("Java was not found. Install Java 11 or newer (e.g. Temurin from adoptium.net) and try again.")

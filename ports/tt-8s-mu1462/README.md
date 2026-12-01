@@ -4,7 +4,8 @@ CarPlay on the Audi TT 8S Virtual Cockpit, ported from this repository's MU1438
 AltScreen (GPL-3.0), November 2026.
 
 > **Works on one car (US TT, MU1462).** It modifies system files on the head
-> unit and can stop CarPlay working. Do not install it on any other firmware.
+> unit and can stop CarPlay working. Do not install it on any other firmware. An EU/RoW build (MHI2_ER_AU43x_P5098 /
+> MU1339) exists from v1.0.1, checked offline only: see [EU firmware](wiki/TT-differences.md#eu-firmware-mu1339).
 
 **Documentation: [wiki](wiki/Home.md)**: status, how it works, dead ends.
 

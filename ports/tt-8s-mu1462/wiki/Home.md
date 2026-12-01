@@ -18,6 +18,7 @@ Everything marked "works" was checked on one car (US TT, MU1462), November 2026.
 | Stock guidance display fed with iPhone turns | Not possible | [Stock guidance dead ends](Stock-guidance-dead-ends.md) |
 | CarPlay tab and map switching without drops | Fixed for normal switching (renderer build 5/6, supervisor v9); light-speed flipping out of scope | [Display-window handover](Display-window-handover.md) |
 | Bottom strip with Google/Apple turn text ("Left to Alpha St") | Works | [CarPlay map](CarPlay-map.md#the-bottom-strip) |
+| EU/RoW head unit (MHI2_ER_AU43x_P5098, MU1339) | Release v1.0.1-eu; checked offline, not car-tested yet | [EU firmware](TT-differences.md#eu-firmware-mu1339) |
 
 ## Pages
 

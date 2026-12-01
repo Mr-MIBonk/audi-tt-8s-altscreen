@@ -1,6 +1,6 @@
 #!/bin/sh
 # CarPlay maps on the Audi TT 8S Virtual Cockpit - installer @@VERSION@@
-# For MHI2_US_AU43x_P5180 / MU1462 only: every file is checked by SHA-256 and
+# For @@FW_NAME@@ only: every file is checked by SHA-256 and
 # nothing is changed unless all checks pass.
 # Based on aberbic/Audi-MHI2-Virtual-Cockpit-Altscreen-CarPlay-AndroidAuto (GPL-3.0).
 #
@@ -28,7 +28,7 @@ D=$(cd "$D" && pwd)
 VERSION=@@VERSION@@
 action=${1:-check}
 
-# Stock MU1462 P5180 files.
+# Stock @@FW_SHORT@@ files.
 STOCK_JXE=@@STOCK_JXE@@
 STOCK_AIRPLAY=@@STOCK_AIRPLAY@@
 STOCK_IAP2=@@STOCK_IAP2@@
@@ -102,7 +102,7 @@ trap 'exit 1' 1 2 15
 
 # ---- firmware -------------------------------------------------------------------------
 firmware(){
-    is "$STOCK_JXE" /ifs/lsd.jxe && ok 'HMI image is MU1462 P5180' || bad 'HMI image is not MU1462 P5180 (unsupported firmware)'
+    is "$STOCK_JXE" /ifs/lsd.jxe && ok 'HMI image is @@FW_SHORT@@' || bad 'HMI image is not @@FW_SHORT@@ (unsupported firmware - is there a release for yours?)'
     is "$STOCK_AIRPLAY" /mnt/app/eso/lib/libairplay.so && ok 'CarPlay library is stock' || bad 'CarPlay library differs (unsupported firmware)'
     is "$STOCK_IAP2" /mnt/app/armle/lib/dll/ipod-drvr-iap2.so && ok 'iAP2 driver is stock' || bad 'iAP2 driver differs (unsupported firmware)'
 }
@@ -157,7 +157,7 @@ fi
 if test "$action" = restore; then
     # The backup of the install that is on the car now: the one whose patched dio_manager is
     # the current one. Not by name: the head unit's clock starts at 1970 after every boot, so
-    # the date in a backup's name says nothing (v1.0.0/1.0.1 looked only for "2*" names and
+    # the date in a backup's name says nothing (v1.0.0 looked only for "2*" names and
     # found none). The flash copy first, else the copy on the SD card.
     last=
     for d in "$BACKUPS"/* "$D"/backups/*; do

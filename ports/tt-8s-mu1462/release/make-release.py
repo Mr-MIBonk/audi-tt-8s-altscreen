@@ -4,7 +4,7 @@
     python3 make-release.py VERSION OUT_DIR \\
         --stock-jar mu1462-stock.jar --asm-dir dl_maven --jdk-bin "C:/Program Files/Java/jdk-17/bin" \\
         --hook libaltscreen111-tt2.so --runtime cluster_runtime-tt6 --supervisor ../carplay/cluster_supervisor-v9.sh \\
-        --sha-tool altscreen-sha256 [--test-jxe lsd.jxe --test-dio dio_manager]
+        --sha-tool altscreen-sha256 [--test-jxe lsd.jxe --test-dio dio_manager] [--firmware us|eu]
 
 The zip holds only GPL code built by this project (CarPlay hook, renderer, supervisor,
 checksum tool, toolkit, our compiled HMI classes and the patch tool). No Audi/Harman file:
@@ -25,14 +25,36 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PORT = os.path.dirname(HERE)
 
 STOCK = {
-    "STOCK_JXE": "44d0dfe86146f4f6f87819921088aa282025aebfcc940c7288804fc476ff21b7",
-    "STOCK_AIRPLAY": "bd0fff7f7345d58493611d637bd6bce6362ca01d3b44c5be1e320c4f5c9c3c9c",
     "STOCK_IAP2": "7b9a1a6beef7bc893bb5a824486f4ad5fc34912a0b894a6d24d171ab324a8cb7",
-    "STOCK_DIO": "1974dbd95df5c33f81da4d8cf2c77b791e5a6466aa65c7d1912ec9ebd8c140e3",
     "STOCK_MMIPOD": "d5af4a342705bd7ac3498a080e24faf5702c6fc2960895f58aa2800268126464",
-    "NEW_DIO": "115259ff6f90af800c8a06c3b0655b2a59cffe00990ad6e7f525cc45c73c9043",
     "RGD_HOOK": "55470830e7972b55bb7b5d5a00fd8fe0802f5fe21018415d839ac57bef556a99",
     "SHA_TOOL": "c5609239ca978c0e29926c879d8ea3459b0ca29e6691cc72ad484feda570da9d",
+}
+# One zip per head-unit firmware (--firmware). The iAP2 driver and mm-ipod are the same file in both.
+# DIO_LAYOUT: dio_manager's dynamic table offset, NEEDED count, string table offset, RPATH string.
+FIRMWARE = {
+    # US: the car this project was built on
+    "us": {
+        "FW_NAME": "MHI2_US_AU43x_P5180 / MU1462",
+        "FW_SHORT": "MU1462 P5180",
+        "STOCK_JXE": "44d0dfe86146f4f6f87819921088aa282025aebfcc940c7288804fc476ff21b7",
+        "STOCK_AIRPLAY": "bd0fff7f7345d58493611d637bd6bce6362ca01d3b44c5be1e320c4f5c9c3c9c",
+        "STOCK_DIO": "1974dbd95df5c33f81da4d8cf2c77b791e5a6466aa65c7d1912ec9ebd8c140e3",
+        "DIO_LAYOUT": "682504, 18, 22664, 13842",
+        "NEW_DIO": "115259ff6f90af800c8a06c3b0655b2a59cffe00990ad6e7f525cc45c73c9043",
+    },
+    # EU/RoW (checked offline from the firmware, hardware 50 and 70 identical; not car-tested yet):
+    # libairplay is the same code moved by 8 bytes (all hook symbols and prologues match), the 11
+    # patched HMI classes are identical, so NEW_JAR is the same; only dio_manager's offsets differ.
+    "eu": {
+        "FW_NAME": "MHI2_ER_AU43x_P5098 / MU1339",
+        "FW_SHORT": "MU1339 P5098",
+        "STOCK_JXE": "37bae12b33626d6f197409f0987f29363ab4ac59ed32bfed4612fff3a12501b9",
+        "STOCK_AIRPLAY": "156f6f159e11735b42125da2006ae485d42749c5c5f3b449d9274ecdd50904a2",
+        "STOCK_DIO": "b919f7f5d1c065f9c94145973b6a4e65f8770a744637c91f5492b52c58cab014",
+        "DIO_LAYOUT": "682312, 18, 22644, 13813",
+        "NEW_DIO": "a6236d286e5189d71a832fd0792a1db06a42839596f58cb7339c0e80c594c9a9",
+    },
 }
 # The tested set for this release (update together with a car test).
 TESTED = {
@@ -73,9 +95,11 @@ def main():
     ap.add_argument("--test-jxe")
     ap.add_argument("--test-rgd-zip", help="chefranov's v1.1.10 SD zip for the end-to-end test (else it is downloaded)")
     ap.add_argument("--test-dio")
+    ap.add_argument("--firmware", choices=sorted(FIRMWARE), default="us")
     o = ap.parse_args()
 
     sub = dict(STOCK)
+    sub.update(FIRMWARE[o.firmware])
     sub.update(TESTED)
     sub["VERSION"] = "v" + o.version
     checks = [(o.hook, "NEW_LIB"), (o.runtime, "NEW_RT"), (o.supervisor, "NEW_SUP"), (o.sha_tool, "SHA_TOOL")]
